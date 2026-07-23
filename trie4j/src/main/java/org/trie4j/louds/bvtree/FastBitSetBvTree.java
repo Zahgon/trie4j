@@ -18,38 +18,41 @@ package org.trie4j.louds.bvtree;
 import org.trie4j.util.FastBitSet;
 import org.trie4j.util.Range;
 
-public class FastBitSetBvTree implements BvTree{
-	public FastBitSetBvTree(int initialCapacity) {
-		bs = new FastBitSet(initialCapacity);
-	}
+public class FastBitSetBvTree implements BvTree {
 
-	public int getSize() {
-		return size;
-	}
+    public FastBitSetBvTree(int initialCapacity) {
+        bs = new FastBitSet(initialCapacity);
+    }
 
-	public byte[] getBytes(){
-		return bs.getBytes();
-	}
+    public int getSize() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void appendChild() {
-		bs.set(size++);
-	}
+    public byte[] getBytes() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void appendSelf() {
-		bs.ensureCapacity(size++);
-	}
+    @Override
+    public void appendChild() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void getChildNodeIds(int selfNodeId, Range range) {
-		throw new UnsupportedOperationException();
-	}
+    @Override
+    public void appendSelf() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void trimToSize() {
-	}
+    @Override
+    public void getChildNodeIds(int selfNodeId, Range range) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private FastBitSet bs;
-	private int size;
+    @Override
+    public void trimToSize() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private FastBitSet bs;
+
+    private int size;
 }

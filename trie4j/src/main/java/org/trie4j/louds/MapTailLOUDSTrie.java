@@ -18,7 +18,6 @@ package org.trie4j.louds;
 import java.io.Externalizable;
 import java.util.ArrayList;
 import java.util.List;
-
 import org.trie4j.AbstractTermIdMapTrie;
 import org.trie4j.MapNode;
 import org.trie4j.MapTrie;
@@ -29,32 +28,29 @@ import org.trie4j.louds.bvtree.LOUDSBvTree;
 import org.trie4j.tail.ConcatTailArrayBuilder;
 import org.trie4j.tail.TailArrayBuilder;
 
-public class MapTailLOUDSTrie<T>
-extends AbstractTermIdMapTrie<T>
-implements Externalizable, MapTrie<T>{
-	public MapTailLOUDSTrie(){
-	}
+public class MapTailLOUDSTrie<T> extends AbstractTermIdMapTrie<T> implements Externalizable, MapTrie<T> {
 
-	public MapTailLOUDSTrie(MapTrie<T> orig){
-		this(orig, new LOUDSBvTree(orig.nodeSize()),
-				new ConcatTailArrayBuilder(orig.size() * 4));
-	}
+    public MapTailLOUDSTrie() {
+    }
 
-	public MapTailLOUDSTrie(MapTrie<T> orig, TailArrayBuilder tailArrayBuilder){
-		this(orig, new LOUDSBvTree(orig.nodeSize()), tailArrayBuilder);
-	}
+    public MapTailLOUDSTrie(MapTrie<T> orig) {
+        this(orig, new LOUDSBvTree(orig.nodeSize()), new ConcatTailArrayBuilder(orig.size() * 4));
+    }
 
-	public MapTailLOUDSTrie(MapTrie<T> orig, BvTree bvTree, TailArrayBuilder tailArrayBuilder){
-		final List<T> values = new ArrayList<T>();
-		setTrie(new TailLOUDSTrie(orig, bvTree, tailArrayBuilder, new NodeListener(){
-			@Override
-			@SuppressWarnings("unchecked")
-			public void listen(Node node, int id) {
-				if(node.isTerminate()){
-					values.add(((MapNode<T>)node).getValue());
-				}
-			}
-		}));
-		setValues(values.toArray());
-	}
+    public MapTailLOUDSTrie(MapTrie<T> orig, TailArrayBuilder tailArrayBuilder) {
+        this(orig, new LOUDSBvTree(orig.nodeSize()), tailArrayBuilder);
+    }
+
+    public MapTailLOUDSTrie(MapTrie<T> orig, BvTree bvTree, TailArrayBuilder tailArrayBuilder) {
+        final List<T> values = new ArrayList<T>();
+        setTrie(new TailLOUDSTrie(orig, bvTree, tailArrayBuilder, new NodeListener() {
+
+            @Override
+            @SuppressWarnings("unchecked")
+            public void listen(Node node, int id) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        }));
+        setValues(values.toArray());
+    }
 }

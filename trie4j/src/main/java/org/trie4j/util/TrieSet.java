@@ -17,30 +17,28 @@ package org.trie4j.util;
 
 import java.util.AbstractSet;
 import java.util.Iterator;
-
 import org.trie4j.Trie;
 
-public class TrieSet extends AbstractSet<String>{
-	public TrieSet(Trie trie) {
-		this.trie = trie;
-	}
+public class TrieSet extends AbstractSet<String> {
 
-	@Override
-	public boolean add(String e) {
-		int prev = trie.size();
-		trie.insert(e);
-		return prev != trie.size();
-	}
+    public TrieSet(Trie trie) {
+        this.trie = trie;
+    }
 
-	@Override
-	public Iterator<String> iterator() {
-		return trie.commonPrefixSearch("").iterator();
-	}
+    @Override
+    public boolean add(String e) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public int size() {
-		return trie.size();
-	}
+    @Override
+    public Iterator<String> iterator() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private Trie trie;
+    @Override
+    public int size() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private Trie trie;
 }

@@ -19,65 +19,61 @@ import java.io.Externalizable;
 import java.io.IOException;
 import java.io.ObjectInput;
 import java.io.ObjectOutput;
-
 import org.trie4j.bv.LongsRank1OnlySuccinctBitVector;
 import org.trie4j.bv.SuccinctBitVector;
 
-public class DenseArrayTailIndex
-implements Externalizable, TailIndex{
-	public DenseArrayTailIndex() {
-	}
+public class DenseArrayTailIndex implements Externalizable, TailIndex {
 
-	public DenseArrayTailIndex(int[] tail, byte[] bits, int bitsSize) {
-		this.sbv = new LongsRank1OnlySuccinctBitVector(bits, bitsSize);
-		this.tail = tail;
-	}
+    public DenseArrayTailIndex() {
+    }
 
-	public DenseArrayTailIndex(SuccinctBitVector sbv, int[] tail) {
-		this.sbv = sbv;
-		this.tail = tail;
-	}
+    public DenseArrayTailIndex(int[] tail, byte[] bits, int bitsSize) {
+        this.sbv = new LongsRank1OnlySuccinctBitVector(bits, bitsSize);
+        this.tail = tail;
+    }
 
-	public SuccinctBitVector getSbv() {
-		return sbv;
-	}
+    public DenseArrayTailIndex(SuccinctBitVector sbv, int[] tail) {
+        this.sbv = sbv;
+        this.tail = tail;
+    }
 
-	public void setSbv(SuccinctBitVector sbv) {
-		this.sbv = sbv;
-	}
+    public SuccinctBitVector getSbv() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public int[] getTail() {
-		return tail;
-	}
+    public void setSbv(SuccinctBitVector sbv) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setTail(int[] tail) {
-		this.tail = tail;
-	}
+    public int[] getTail() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public int size() {
-		return sbv.size();
-	}
+    public void setTail(int[] tail) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public int get(int nodeId) {
-		if(sbv.isZero(nodeId)) return -1;
-		return tail[sbv.rank1(nodeId) - 1];
-	}
+    @Override
+    public int size() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void readExternal(ObjectInput in)
-	throws ClassNotFoundException, IOException{
-		sbv = (SuccinctBitVector)in.readObject();
-		tail = (int[])in.readObject();
-	}
+    @Override
+    public int get(int nodeId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void writeExternal(ObjectOutput out) throws IOException {
-		out.writeObject(sbv);
-		out.writeObject(tail);
-	}
+    @Override
+    public void readExternal(ObjectInput in) throws ClassNotFoundException, IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private SuccinctBitVector sbv = new LongsRank1OnlySuccinctBitVector();
-	private int[] tail = {};
+    @Override
+    public void writeExternal(ObjectOutput out) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private SuccinctBitVector sbv = new LongsRank1OnlySuccinctBitVector();
+
+    private int[] tail = {};
 }

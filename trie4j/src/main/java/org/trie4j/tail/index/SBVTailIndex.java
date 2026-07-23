@@ -19,59 +19,52 @@ import java.io.Externalizable;
 import java.io.IOException;
 import java.io.ObjectInput;
 import java.io.ObjectOutput;
-
 import org.trie4j.bv.BytesSuccinctBitVector;
 import org.trie4j.bv.SuccinctBitVector;
 
-public class SBVTailIndex
-implements Externalizable, TailIndex{
-	public SBVTailIndex() {
-		sbv = new BytesSuccinctBitVector();
-	}
+public class SBVTailIndex implements Externalizable, TailIndex {
 
-	public SBVTailIndex(SuccinctBitVector sbv, int size) {
-		this.sbv = sbv;
-		this.size = size;
-	}
-	public SBVTailIndex(byte[] bits, int bitSize, int size) {
-		this.sbv = new BytesSuccinctBitVector(bits, bitSize);
-		this.size = size;
-	}
+    public SBVTailIndex() {
+        sbv = new BytesSuccinctBitVector();
+    }
 
-	public SuccinctBitVector getSbv(){
-		return sbv;
-	}
+    public SBVTailIndex(SuccinctBitVector sbv, int size) {
+        this.sbv = sbv;
+        this.size = size;
+    }
 
-	@Override
-	public int size() {
-		return size;
-	}
+    public SBVTailIndex(byte[] bits, int bitSize, int size) {
+        this.sbv = new BytesSuccinctBitVector(bits, bitSize);
+        this.size = size;
+    }
 
-	@Override
-	public int get(int nodeId) {
-		if(nodeId == 0){
-			if(sbv.isZero(0)) return -1;
-			else return 0;
-		}
-		int s = sbv.select0(nodeId);
-		if(sbv.isZero(s + 1)) return -1;
-		return sbv.rank1(s);
-	}
+    public SuccinctBitVector getSbv() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void readExternal(ObjectInput in)
-	throws ClassNotFoundException, IOException{
-		sbv = (SuccinctBitVector)in.readObject();
-		size = in.readInt();
-	}
+    @Override
+    public int size() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void writeExternal(ObjectOutput out) throws IOException{
-		out.writeObject(sbv);
-		out.writeInt(size);
-	}
+    @Override
+    public int get(int nodeId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private SuccinctBitVector sbv;
-	private int size;
-	private static final long serialVersionUID = 8843853578097509573L;
+    @Override
+    public void readExternal(ObjectInput in) throws ClassNotFoundException, IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public void writeExternal(ObjectOutput out) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private SuccinctBitVector sbv;
+
+    private int size;
+
+    private static final long serialVersionUID = 8843853578097509573L;
 }

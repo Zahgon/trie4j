@@ -17,44 +17,41 @@ package org.trie4j.tail.builder;
 
 import java.io.Serializable;
 
-public class ConcatTailBuilder
-implements Serializable, TailBuilder{
-	public ConcatTailBuilder() {
-		tails = new StringBuilder();
-	}
+public class ConcatTailBuilder implements Serializable, TailBuilder {
 
-	public ConcatTailBuilder(StringBuilder tails) {
-		this.tails = tails;
-	}
+    public ConcatTailBuilder() {
+        tails = new StringBuilder();
+    }
 
-	public CharSequence getTails() {
-		return tails;
-	}
+    public ConcatTailBuilder(StringBuilder tails) {
+        this.tails = tails;
+    }
 
-	@Override
-	public int insert(CharSequence letters) {
-		return insert(letters, 0, letters.length());
-	}
+    public CharSequence getTails() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public int insert(CharSequence letters, int offset, int len){
-		int ret = tails.length();
-		tails.append(letters, offset, offset + len).append('\0');
-		return ret;
-	}
+    @Override
+    public int insert(CharSequence letters) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public int insert(char[] letters) {
-		return insert(letters, 0, letters.length);
-	}
+    @Override
+    public int insert(CharSequence letters, int offset, int len) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public int insert(char[] letters, int offset, int len){
-		int ret = tails.length();
-		tails.append(letters, offset, len).append('\0');
-		return ret;
-	}
+    @Override
+    public int insert(char[] letters) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private StringBuilder tails;
-	private static final long serialVersionUID = -2965476329952753114L;
+    @Override
+    public int insert(char[] letters, int offset, int len) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private StringBuilder tails;
+
+    private static final long serialVersionUID = -2965476329952753114L;
 }

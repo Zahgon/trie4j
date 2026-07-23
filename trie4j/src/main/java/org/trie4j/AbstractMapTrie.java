@@ -16,27 +16,29 @@
 package org.trie4j;
 
 import java.util.Map;
-
 import org.trie4j.util.IterableAdapter;
 
-public abstract class AbstractMapTrie<T> extends AbstractTrie implements MapTrie<T>{
-	private class StringIterableAdapter extends IterableAdapter<Map.Entry<String, T>, String>{
-		public StringIterableAdapter(Iterable<Map.Entry<String, T>> iterable) {
-			super(iterable);
-		}
-		@Override
-		protected String convert(Map.Entry<String, T> value) {
-			return value.getKey();
-		}
-	}
+public abstract class AbstractMapTrie<T> extends AbstractTrie implements MapTrie<T> {
 
-	@Override
-	public Iterable<String> commonPrefixSearch(String query) {
-		return new StringIterableAdapter(commonPrefixSearchEntries(query));
-	}
+    private class StringIterableAdapter extends IterableAdapter<Map.Entry<String, T>, String> {
 
-	@Override
-	public Iterable<String> predictiveSearch(String prefix) {
-		return new StringIterableAdapter(predictiveSearchEntries(prefix));
-	}
+        public StringIterableAdapter(Iterable<Map.Entry<String, T>> iterable) {
+            super(iterable);
+        }
+
+        @Override
+        protected String convert(Map.Entry<String, T> value) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
+
+    @Override
+    public Iterable<String> commonPrefixSearch(String query) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public Iterable<String> predictiveSearch(String prefix) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

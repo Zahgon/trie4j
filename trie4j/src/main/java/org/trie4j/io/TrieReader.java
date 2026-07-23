@@ -19,7 +19,6 @@ import java.io.DataInputStream;
 import java.io.EOFException;
 import java.io.IOException;
 import java.io.InputStream;
-
 import org.trie4j.Trie;
 import org.trie4j.bv.*;
 import org.trie4j.louds.TailLOUDSTrie;
@@ -34,215 +33,107 @@ import org.trie4j.tail.index.SBVTailIndex;
 import org.trie4j.tail.index.TailIndex;
 import org.trie4j.util.IntArray;
 
-public class TrieReader implements Constants{
-	public TrieReader(InputStream is){
-		dis = new DataInputStream(is);
-	}
+public class TrieReader implements Constants {
 
-	public Trie read() throws IOException{
-		short type = dis.readShort();
-		switch(type){
-			case TYPE_TRIE_LOUDS_TAIL:
-				return readTailLOUDSTrie();
-			default:
-				throw new IOException(String.format(
-						"unknown trie type: 0x%04x", type
-						));
-		}
-	}
+    public TrieReader(InputStream is) {
+        dis = new DataInputStream(is);
+    }
 
-	public TailLOUDSTrie readTailLOUDSTrie() throws IOException{
-		return new TailLOUDSTrie(
-				dis.readInt(), dis.readInt(),
-				readBvTree(), readChars(),
-				readTailArray(), readSuccinctBitVector());
-	}
+    public Trie read() throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public BvTree readBvTree() throws IOException{
-		short type = dis.readShort();
-		switch(type){
-			case TYPE_BVTREE_LOUDS:
-				return readLOUDSBvTree();
-			case TYPE_BVTREE_LOUDSPP:
-				return readLOUDSPPBvTree();
-			default:
-				throw new IOException(String.format(
-						"unknown bvTree type: 0x%04x", type
-						));
-		}
-	}
+    public TailLOUDSTrie readTailLOUDSTrie() throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public LOUDSBvTree readLOUDSBvTree() throws IOException{
-		return new LOUDSBvTree(readBytesSuccinctBitVector());
-	}
+    public BvTree readBvTree() throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public LOUDSPPBvTree readLOUDSPPBvTree() throws IOException{
-		return new LOUDSPPBvTree(
-				readBitVector01Divider(),
-				readSuccinctBitVector(),
-				readSuccinctBitVector());
-	}
+    public LOUDSBvTree readLOUDSBvTree() throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public TailArray readTailArray() throws IOException{
-		short type = dis.readShort();
-		switch(type){
-			case TYPE_TAILARRAY_DEFAULT:
-				return readDefaultTailArray();
-			default:
-				throw new IOException(String.format(
-						"unknown tailArray type: 0x%04x", type
-						));
-		}
-	}
+    public LOUDSPPBvTree readLOUDSPPBvTree() throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public DefaultTailArray readDefaultTailArray() throws IOException{
-		return new DefaultTailArray(
-				new String(readChars()), readTailIndex()
-				);
-	}
+    public TailArray readTailArray() throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public TailIndex readTailIndex() throws IOException{
-		short type = dis.readShort();
-		switch(type){
-			case TYPE_TAILINDEX_ARRAY:
-				return readArrayTailIndex();
-			case TYPE_TAILINDEX_DENSEARRAY:
-				return readDenseArrayTailIndex();
-			case TYPE_TAILINDEX_SBV:
-				return readSBVTailIndex();
-			default:
-				throw new IOException(String.format(
-						"unknown tailIndex type: 0x%04x", type
-						));
-		}
-	}
+    public DefaultTailArray readDefaultTailArray() throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public ArrayTailIndex readArrayTailIndex() throws IOException{
-		return new ArrayTailIndex(readInts());
-	}
+    public TailIndex readTailIndex() throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public DenseArrayTailIndex readDenseArrayTailIndex() throws IOException{
-		return new DenseArrayTailIndex(
-				readSuccinctBitVector(), readInts());
-	}
+    public ArrayTailIndex readArrayTailIndex() throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public SBVTailIndex readSBVTailIndex() throws IOException{
-		return new SBVTailIndex(
-				readSuccinctBitVector(), dis.readInt());
-	}
+    public DenseArrayTailIndex readDenseArrayTailIndex() throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public BitVector01Divider readBitVector01Divider() throws IOException{
-		return new BitVector01Divider(
-				dis.readBoolean(), dis.readBoolean());
-	}
+    public SBVTailIndex readSBVTailIndex() throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public SuccinctBitVector readSuccinctBitVector() throws IOException{
-		short type = dis.readShort();
-		switch(type){
-			case TYPE_SBV_BYTES:
-				return readBytesSuccinctBitVector();
-			case TYPE_SBV_RANK0ONLY:
-				return readRank0OnlySuccinctBitVector();
-			case TYPE_SBV_RANK1ONLY:
-				return readRank1OnlySuccinctBitVector();
-			case TYPE_SBV_LONGS:
-				return readLongsSuccinctBitVector();
-			case TYPE_SBV_LONGSRANK0ONLY:
-				return readLongsRank0SuccinctBitVector();
-			case TYPE_SBV_LONGSRANK1ONLY:
-				return readLongsRank1SuccinctBitVector();
-		}
-		return null;
-	}
+    public BitVector01Divider readBitVector01Divider() throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private SuccinctBitVector readLongsRank0SuccinctBitVector() throws IOException {
-		return new LongsRank0OnlySuccinctBitVector(readLongs(), dis.readInt(), dis.readInt(), readInts());
-	}
+    public SuccinctBitVector readSuccinctBitVector() throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private SuccinctBitVector readLongsRank1SuccinctBitVector() throws IOException {
-		return new LongsRank1OnlySuccinctBitVector(readLongs(), dis.readInt(), dis.readInt(), readInts());
-	}
+    private SuccinctBitVector readLongsRank0SuccinctBitVector() throws IOException {
+        return new LongsRank0OnlySuccinctBitVector(readLongs(), dis.readInt(), dis.readInt(), readInts());
+    }
 
-	public BytesSuccinctBitVector readBytesSuccinctBitVector() throws IOException{
-		return new BytesSuccinctBitVector(
-				readBytes(), dis.readInt(), dis.readInt(),
-				dis.readInt(), dis.readInt(), dis.readInt(),
-				readInts(), readIntArray()
-				);
-	}
+    private SuccinctBitVector readLongsRank1SuccinctBitVector() throws IOException {
+        return new LongsRank1OnlySuccinctBitVector(readLongs(), dis.readInt(), dis.readInt(), readInts());
+    }
 
-	public LongsSuccinctBitVector readLongsSuccinctBitVector() throws IOException{
-		return new LongsSuccinctBitVector(
-				readLongs(), dis.readInt(), dis.readInt(),
-				dis.readInt(), dis.readInt(), dis.readInt(),
-				readInts(), readIntArray()
-				);
-	}
+    public BytesSuccinctBitVector readBytesSuccinctBitVector() throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public BytesRank0OnlySuccinctBitVector readRank0OnlySuccinctBitVector() throws IOException{
-		return new BytesRank0OnlySuccinctBitVector(
-				readBytes(), dis.readInt(), readInts()
-				);
-	}
+    public LongsSuccinctBitVector readLongsSuccinctBitVector() throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public BytesRank1OnlySuccinctBitVector readRank1OnlySuccinctBitVector() throws IOException{
-		return new BytesRank1OnlySuccinctBitVector(
-				readBytes(), dis.readInt(), readInts()
-				);
-	}
+    public BytesRank0OnlySuccinctBitVector readRank0OnlySuccinctBitVector() throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public byte[] readBytes()
-	throws IOException{
-		int n = dis.readInt();
-		byte[] ret = new byte[n];
-		int offset = 0;
-		while(n > 0){
-			int s = dis.read(ret, offset, n);
-			if(s == -1){
-				throw new EOFException("failed to read expected bytes. exp:" +
-						(offset + n) + " act:" + offset);
-			}
-			offset += s;
-			n -= s;
-		}
-		return ret;
-	}
+    public BytesRank1OnlySuccinctBitVector readRank1OnlySuccinctBitVector() throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public char[] readChars()
-	throws IOException{
-		int n = dis.readInt();
-		char[] ret = new char[n];
-		for(int i = 0; i < n; i++){
-			ret[i] = dis.readChar();
-		}
-		return ret;
-	}
+    public byte[] readBytes() throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public int[] readInts()
-	throws IOException{
-		int n = dis.readInt();
-		int[] ret = new int[n];
-		for(int i = 0; i < n; i++){
-			ret[i] = dis.readInt();
-		}
-		return ret;
-	}
+    public char[] readChars() throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public long[] readLongs()
-	throws IOException{
-		int n = dis.readInt();
-		long[] ret = new long[n];
-		for(int i = 0; i < n; i++){
-			ret[i] = dis.readLong();
-		}
-		return ret;
-	}
+    public int[] readInts() throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public IntArray readIntArray()
-	throws IOException{
-		int[] i = readInts();
-		return new IntArray(i, i.length);
-	}
+    public long[] readLongs() throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private DataInputStream dis;
+    public IntArray readIntArray() throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private DataInputStream dis;
 }

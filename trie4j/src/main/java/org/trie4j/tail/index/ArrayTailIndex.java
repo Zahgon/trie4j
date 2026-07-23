@@ -20,39 +20,38 @@ import java.io.IOException;
 import java.io.ObjectInput;
 import java.io.ObjectOutput;
 
-public class ArrayTailIndex
-implements Externalizable, TailIndex{
-	public ArrayTailIndex() {
-	}
+public class ArrayTailIndex implements Externalizable, TailIndex {
 
-	public ArrayTailIndex(int[] indexes) {
-		this.indexes = indexes;
-	}
+    public ArrayTailIndex() {
+    }
 
-	@Override
-	public int size() {
-		return indexes.length;
-	}
+    public ArrayTailIndex(int[] indexes) {
+        this.indexes = indexes;
+    }
 
-	public int[] getIndexes() {
-		return indexes;
-	}
+    @Override
+    public int size() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public int get(int nodeId) {
-		return indexes[nodeId];
-	}
+    public int[] getIndexes() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void readExternal(ObjectInput in)
-	throws ClassNotFoundException, IOException{
-		indexes = (int[])in.readObject();
-	}
+    @Override
+    public int get(int nodeId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void writeExternal(ObjectOutput out) throws IOException {
-		out.writeObject(indexes);
-	}
+    @Override
+    public void readExternal(ObjectInput in) throws ClassNotFoundException, IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private int[] indexes = new int[]{};
+    @Override
+    public void writeExternal(ObjectOutput out) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private int[] indexes = new int[] {};
 }

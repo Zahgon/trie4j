@@ -18,87 +18,61 @@ package org.trie4j.util;
 import java.io.Serializable;
 import java.util.Arrays;
 
-public class FastBitSet implements Serializable, BitSet{
-	public FastBitSet() {
-	}
+public class FastBitSet implements Serializable, BitSet {
 
-	public FastBitSet(int bitSize){
-		bytes = new byte[bitSize / 8 + 1];
-	}
+    public FastBitSet() {
+    }
 
-	@Override
-	public String toString() {
-		StringBuilder b = new StringBuilder();
-		int n = Math.min(size, 32);
-		for(int i = 0; i < n; i++){
-			b.append((bytes[(i / 8)] & (0x80 >> (i % 8))) != 0 ? "1" : "0");
-		}
-		return b.toString();
-	}
+    public FastBitSet(int bitSize) {
+        bytes = new byte[bitSize / 8 + 1];
+    }
 
-	@Override
-	public int size(){
-		return size;
-	}
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public byte[] getBytes(){
-		return bytes;
-	}
+    @Override
+    public int size() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public boolean get(int index){
-		return (bytes[index / 8] & (0x80 >> (index % 8))) != 0;
-	}
+    public byte[] getBytes() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void set(int index){
-		if(size <= index){
-			if(index / 8 >= bytes.length){
-				extend(index);
-			}
-			size = index + 1;
-		}
-		bytes[index / 8] |= 0x80 >> (index % 8);
-	}
+    @Override
+    public boolean get(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void unset(int index){
-		if(size <= index){
-			if(index / 8 >= bytes.length){
-				extend(index);
-			}
-			size = index + 1;
-		}
-		bytes[index / 8] &= ~(0x80 >> (index % 8));
-	}
+    public void set(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void unsetIfLE(int index){
-		if(size <= index){
-			if(index / 8 >= bytes.length){
-				extend(index);
-			}
-			size = index + 1;
-		}
-	}
+    public void unset(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void ensureCapacity(int index){
-		if((index / 8) >= bytes.length){
-			extend(index);
-		}
-	}
+    public void unsetIfLE(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void trimToSize(){
-		int sz = size / 8 + 1;
-		if(bytes.length > sz){
-			bytes = Arrays.copyOf(bytes, sz);
-		}
-	}
+    public void ensureCapacity(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private void extend(int index){
-		bytes = Arrays.copyOf(bytes,
-				Math.max(index / 8 + 1, (int)(bytes.length * 1.5))
-				);
-	}
+    public void trimToSize() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private int size;
-	private byte[] bytes = {};
-	private static final long serialVersionUID = -3346250300546707823L;
+    private void extend(int index) {
+        bytes = Arrays.copyOf(bytes, Math.max(index / 8 + 1, (int) (bytes.length * 1.5)));
+    }
+
+    private int size;
+
+    private byte[] bytes = {};
+
+    private static final long serialVersionUID = -3346250300546707823L;
 }

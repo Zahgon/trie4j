@@ -21,64 +21,58 @@ import java.io.ObjectInput;
 import java.io.ObjectOutput;
 import java.util.Arrays;
 
-public class ArrayTailIndexBuilder
-implements Externalizable, TailIndexBuilder{
-	public ArrayTailIndexBuilder() {
-	}
+public class ArrayTailIndexBuilder implements Externalizable, TailIndexBuilder {
 
-	public ArrayTailIndexBuilder(int initialCapacity) {
-		tail = new int[initialCapacity];
-		Arrays.fill(tail, -1);
-	}
+    public ArrayTailIndexBuilder() {
+    }
 
-	@Override
-	public void add(int nodeId, int start, int end) {
-		ensureCapacity(nodeId);
-		tail[nodeId] = start;
-	}
-	
-	@Override
-	public void addEmpty(int nodeId) {
-		ensureCapacity(nodeId);
-		tail[nodeId] = -1;
-	}
+    public ArrayTailIndexBuilder(int initialCapacity) {
+        tail = new int[initialCapacity];
+        Arrays.fill(tail, -1);
+    }
 
-	@Override
-	public TailIndex build() {
-		trimToSize();
-		return new ArrayTailIndex(tail);
-	}
+    @Override
+    public void add(int nodeId, int start, int end) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void trimToSize() {
-		tail = Arrays.copyOf(tail, size);
-	}
+    @Override
+    public void addEmpty(int nodeId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private void ensureCapacity(int nodeId){
-		if(nodeId < size){
-			return;
-		}
-		if(nodeId >= tail.length){
-			tail = Arrays.copyOf(tail, (int)((nodeId + 1) * 1.2));
-			Arrays.fill(tail, size, tail.length, -1);
-		}
-		size = nodeId + 1;
-	}
+    @Override
+    public TailIndex build() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void readExternal(ObjectInput in)
-	throws ClassNotFoundException, IOException{
-		size = in.readInt();
-		tail = (int[])in.readObject();
-	}
+    @Override
+    public void trimToSize() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void writeExternal(ObjectOutput out) throws IOException {
-		trimToSize();
-		out.writeInt(size);
-		out.writeObject(tail);
-	}
+    private void ensureCapacity(int nodeId) {
+        if (nodeId < size) {
+            return;
+        }
+        if (nodeId >= tail.length) {
+            tail = Arrays.copyOf(tail, (int) ((nodeId + 1) * 1.2));
+            Arrays.fill(tail, size, tail.length, -1);
+        }
+        size = nodeId + 1;
+    }
 
-	private int[] tail = new int[]{};
-	private int size;
+    @Override
+    public void readExternal(ObjectInput in) throws ClassNotFoundException, IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public void writeExternal(ObjectOutput out) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private int[] tail = new int[] {};
+
+    private int size;
 }

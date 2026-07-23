@@ -18,54 +18,48 @@ package org.trie4j.util;
 import java.io.Serializable;
 import java.util.Arrays;
 
-public class IntArray
-implements Serializable{
-	public IntArray(){
-		this.elements = new int[]{};
-	}
+public class IntArray implements Serializable {
 
-	public IntArray(int initialCapacity){
-		this.elements = new int[initialCapacity];
-	}
+    public IntArray() {
+        this.elements = new int[] {};
+    }
 
-	public IntArray(int[] elements, int size){
-		this.size = size;
-		this.elements = Arrays.copyOf(elements, size);
-	}
+    public IntArray(int initialCapacity) {
+        this.elements = new int[initialCapacity];
+    }
 
-	public int size(){
-		return size;
-	}
+    public IntArray(int[] elements, int size) {
+        this.size = size;
+        this.elements = Arrays.copyOf(elements, size);
+    }
 
-	public void trimToSize(){
-		elements = Arrays.copyOf(elements, size);
-	}
+    public int size() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public int[] getElements() {
-		return elements;
-	}
+    public void trimToSize() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public int get(int index){
-		return elements[index];
-	}
+    public int[] getElements() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void add(int value){
-		if(size == elements.length){
-			elements = Arrays.copyOf(elements, (int)(size * 1.2 + 1));
-		}
-		elements[size] = value;
-		size++;
-	}
-	
-	public void set(int index, int value){
-		if(index >= elements.length){
-			elements = Arrays.copyOf(elements, Math.max((int)(elements.length * 1.2), index + 1));
-		}
-		elements[index] = value;
-		size = Math.max(size, index + 1);
-	}
+    public int get(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private int[] elements;
-	private int size;
-	private static final long serialVersionUID = 5484622364177160367L;
+    public void add(int value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void set(int index, int value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private int[] elements;
+
+    private int size;
+
+    private static final long serialVersionUID = 5484622364177160367L;
 }

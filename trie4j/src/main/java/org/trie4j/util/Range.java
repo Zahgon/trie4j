@@ -16,40 +16,45 @@
 package org.trie4j.util;
 
 public class Range {
-	public Range() {
-	}
-	public Range(int start, int end) {
-		this.start = start;
-		this.end = end;
-	}
-	@Override
-	public String toString() {
-		return getClass().getSimpleName() +
-				"(start:" + start +
-				", end:" + end +
-				")";
-	}
-	public int getStart() {
-		return start;
-	}
-	public void setStart(int start) {
-		this.start = start;
-	}
-	public int getEnd() {
-		return end;
-	}
-	public void setEnd(int end) {
-		this.end = end;
-	}
 
-	public int getLength(){
-		return end - start;
-	}
-	public void set(int start, int end){
-		this.start = start;
-		this.end = end;
-	}
+    public Range() {
+    }
 
-	private int start;
-	private int end;
+    public Range(int start, int end) {
+        this.start = start;
+        this.end = end;
+    }
+
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public int getStart() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setStart(int start) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public int getEnd() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setEnd(int end) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public int getLength() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void set(int start, int end) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private int start;
+
+    private int end;
 }

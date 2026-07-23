@@ -19,63 +19,51 @@ import java.io.Externalizable;
 import java.io.IOException;
 import java.io.ObjectInput;
 import java.io.ObjectOutput;
-
 import org.trie4j.util.FastBitSet;
 
-public class SBVTailIndexBuilder
-implements Externalizable, TailIndexBuilder{
-	public SBVTailIndexBuilder() {
-		bs = new FastBitSet();
-	}
+public class SBVTailIndexBuilder implements Externalizable, TailIndexBuilder {
 
-	public SBVTailIndexBuilder(int initialCapacity) {
-		bs = new FastBitSet(initialCapacity);
-	}
+    public SBVTailIndexBuilder() {
+        bs = new FastBitSet();
+    }
 
-	@Override
-	public void add(int nodeId, int start, int end) {
-		if(nodeId != current){
-			throw new IllegalArgumentException("nodeId must be a strictly increasing.");
-		}
-		int index = bs.size();
-		for(int i = start; i < end; i++){
-			bs.set(index++);
-		}
-		bs.unsetIfLE(index);
-		current++;
-	}
+    public SBVTailIndexBuilder(int initialCapacity) {
+        bs = new FastBitSet(initialCapacity);
+    }
 
-	@Override
-	public void addEmpty(int nodeId) {
-		if(nodeId != current){
-			throw new IllegalArgumentException("nodeId must be a strictly increasing.");
-		}
-		bs.unsetIfLE(bs.size());
-		current++;
-	}
+    @Override
+    public void add(int nodeId, int start, int end) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void trimToSize() {
-		bs.trimToSize();
-	}
+    @Override
+    public void addEmpty(int nodeId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public TailIndex build() {
-		return new SBVTailIndex(bs.getBytes(), bs.size(), current);
-	}
+    @Override
+    public void trimToSize() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void readExternal(ObjectInput in)
-	throws ClassNotFoundException, IOException{
-		bs = (FastBitSet)in.readObject();
-	}
+    @Override
+    public TailIndex build() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void writeExternal(ObjectOutput out) throws IOException{
-		out.writeObject(bs);
-	}
+    @Override
+    public void readExternal(ObjectInput in) throws ClassNotFoundException, IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private int current;
-	private FastBitSet bs;
-	private static final long serialVersionUID = 8843853578097509573L;
+    @Override
+    public void writeExternal(ObjectOutput out) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private int current;
+
+    private FastBitSet bs;
+
+    private static final long serialVersionUID = 8843853578097509573L;
 }

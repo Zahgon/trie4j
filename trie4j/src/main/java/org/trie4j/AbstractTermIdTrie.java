@@ -18,29 +18,32 @@ package org.trie4j;
 import org.trie4j.util.IterableAdapter;
 import org.trie4j.util.Pair;
 
-public abstract class AbstractTermIdTrie extends AbstractTrie implements TermIdTrie{
-	private static class StringIterableAdapter extends IterableAdapter<Pair<String, Integer>, String>{
-		public StringIterableAdapter(Iterable<Pair<String, Integer>> iterable) {
-			super(iterable);
-		}
-		@Override
-		protected String convert(Pair<String, Integer> value) {
-			return value.getFirst();
-		}
-	}
+public abstract class AbstractTermIdTrie extends AbstractTrie implements TermIdTrie {
 
-	@Override
-	public boolean contains(String word) {
-		return getTermId(word) != -1;
-	}
+    private static class StringIterableAdapter extends IterableAdapter<Pair<String, Integer>, String> {
 
-	@Override
-	public Iterable<String> commonPrefixSearch(String query) {
-		return new StringIterableAdapter(commonPrefixSearchWithTermId(query));
-	}
+        public StringIterableAdapter(Iterable<Pair<String, Integer>> iterable) {
+            super(iterable);
+        }
 
-	@Override
-	public Iterable<String> predictiveSearch(String prefix) {
-		return new StringIterableAdapter(predictiveSearchWithTermId(prefix));
-	}
+        @Override
+        protected String convert(Pair<String, Integer> value) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
+
+    @Override
+    public boolean contains(String word) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public Iterable<String> commonPrefixSearch(String query) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public Iterable<String> predictiveSearch(String prefix) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

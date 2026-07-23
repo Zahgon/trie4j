@@ -19,60 +19,53 @@ import java.io.Externalizable;
 import java.io.IOException;
 import java.io.ObjectInput;
 import java.io.ObjectOutput;
-
 import org.trie4j.tail.index.TailIndex;
 
-public class DefaultTailArray
-implements Externalizable, TailArray{
-	public DefaultTailArray() {
-	}
+public class DefaultTailArray implements Externalizable, TailArray {
 
-	public DefaultTailArray(CharSequence tail, TailIndex tailIndex){
-		this.tail = tail;
-		this.tailIndex = tailIndex;
-	}
+    public DefaultTailArray() {
+    }
 
-	public CharSequence getTail() {
-		return tail;
-	}
+    public DefaultTailArray(CharSequence tail, TailIndex tailIndex) {
+        this.tail = tail;
+        this.tailIndex = tailIndex;
+    }
 
-	public TailIndex getTailIndex() {
-		return tailIndex;
-	}
+    public CharSequence getTail() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void readExternal(ObjectInput in)
-	throws IOException, ClassNotFoundException {
-		tail = (CharSequence)in.readObject();
-		tailIndex = (TailIndex)in.readObject();
-	}
+    public TailIndex getTailIndex() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void writeExternal(ObjectOutput out) throws IOException {
-		out.writeObject(tail);
-		out.writeObject(tailIndex);
-	}
+    @Override
+    public void readExternal(ObjectInput in) throws IOException, ClassNotFoundException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public TailCharIterator newIterator(int offset){
-		return new TailCharIterator(tail, offset);
-	}
+    @Override
+    public void writeExternal(ObjectOutput out) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public TailCharIterator newIterator(){
-		return new TailCharIterator(tail, -1);
-	}
+    public TailCharIterator newIterator(int offset) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public int getIteratorOffset(int nodeId){
-		if(tailIndex.size() <= nodeId) return -1;
-		return tailIndex.get(nodeId);
-	}
+    public TailCharIterator newIterator() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void getChars(StringBuilder builder, int nodeId){
-		if(tailIndex.size() <= nodeId) return;
-		int offset = tailIndex.get(nodeId);
-		if(offset == -1) return;
-		TailUtil.appendChars(tail, offset, builder);
-	}
+    public int getIteratorOffset(int nodeId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private CharSequence tail;
-	private TailIndex tailIndex;
+    public void getChars(StringBuilder builder, int nodeId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private CharSequence tail;
+
+    private TailIndex tailIndex;
 }

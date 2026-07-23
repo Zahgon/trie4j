@@ -16,41 +16,44 @@
 package org.trie4j.util;
 
 public class Trio<T, U, V> {
-	public static <T, U, V> Trio<T, U, V> create(T first, U second, V third){
-		return new Trio<T, U, V>(first, second, third);
-	}
 
-	public Trio(T first, U second, V third) {
-		this.first = first;
-		this.second = second;
-		this.third = third;
-	}
+    public static <T, U, V> Trio<T, U, V> create(T first, U second, V third) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public T getFirst() {
-		return first;
-	}
+    public Trio(T first, U second, V third) {
+        this.first = first;
+        this.second = second;
+        this.third = third;
+    }
 
-	public void setFirst(T first) {
-		this.first = first;
-	}
+    public T getFirst() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public U getSecond() {
-		return second;
-	}
+    public void setFirst(T first) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setSecond(U second) {
-		this.second = second;
-	}
+    public U getSecond() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public V getThird() {
-		return third;
-	}
+    public void setSecond(U second) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setThird(V third) {
-		this.third = third;
-	}
+    public V getThird() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private T first;
-	private U second;
-	private V third;
+    public void setThird(V third) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private T first;
+
+    private U second;
+
+    private V third;
 }

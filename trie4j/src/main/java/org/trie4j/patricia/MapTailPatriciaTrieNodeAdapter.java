@@ -17,54 +17,48 @@ package org.trie4j.patricia;
 
 import org.trie4j.MapNode;
 
-public class MapTailPatriciaTrieNodeAdapter<T> implements MapNode<T>{
-	public MapTailPatriciaTrieNodeAdapter(MapTailPatriciaTrieNode<T> node, CharSequence tails){
-		this.node = node;
-		this.tails = tails;
-	}
+public class MapTailPatriciaTrieNodeAdapter<T> implements MapNode<T> {
 
-	public MapTailPatriciaTrieNode<T> getNode() {
-		return node;
-	}
+    public MapTailPatriciaTrieNodeAdapter(MapTailPatriciaTrieNode<T> node, CharSequence tails) {
+        this.node = node;
+        this.tails = tails;
+    }
 
-	@Override
-	public MapNode<T> getChild(char c) {
-		MapTailPatriciaTrieNode<T> n = node.getChild(c);
-		if(n == null) return null;
-		else return new MapTailPatriciaTrieNodeAdapter<T>(n, tails);
-	}
+    public MapTailPatriciaTrieNode<T> getNode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	@SuppressWarnings("unchecked")
-	public MapNode<T>[] getChildren() {
-		TailPatriciaTrieNode[] children = node.getChildren();
-		if(children == null) return null;
-		MapNode<T>[] ret = new MapNode[children.length];
-		for(int i = 0; i < ret.length; i++){
-			ret[i] = new MapTailPatriciaTrieNodeAdapter<T>(node.getChildren()[i], tails);
-		}
-		return ret;
-	}
+    @Override
+    public MapNode<T> getChild(char c) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public char[] getLetters() {
-		return node.getLetters(tails);
-	}
+    @Override
+    @SuppressWarnings("unchecked")
+    public MapNode<T>[] getChildren() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public boolean isTerminate() {
-		return node.isTerminate();
-	}
+    @Override
+    public char[] getLetters() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public T getValue() {
-		return node.getValue();
-	}
+    @Override
+    public boolean isTerminate() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setValue(T value) {
-		node.setValue(value);
-	};
+    @Override
+    public T getValue() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private MapTailPatriciaTrieNode<T> node;
-	private CharSequence tails;
+    public void setValue(T value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private MapTailPatriciaTrieNode<T> node;
+
+    private CharSequence tails;
 }

@@ -20,23 +20,23 @@ import org.trie4j.tail.builder.TailBuilder;
 import org.trie4j.tail.index.SBVTailIndexBuilder;
 import org.trie4j.tail.index.TailIndexBuilder;
 
-public class SBVConcatTailArrayBuilder
-extends AbstractTailArrayBuilder
-implements TailArrayBuilder{
-	public SBVConcatTailArrayBuilder() {
-		super();
-	}
+public class SBVConcatTailArrayBuilder extends AbstractTailArrayBuilder implements TailArrayBuilder {
 
-	public SBVConcatTailArrayBuilder(int initialCapacity) {
-		super(initialCapacity);
-	}
+    public SBVConcatTailArrayBuilder() {
+        super();
+    }
 
-	@Override
-	protected TailBuilder newTailBuilder(StringBuilder tails) {
-		return new ConcatTailBuilder(tails);
-	}
-	@Override
-	protected TailIndexBuilder newTailIndexBuilder(int initialCapacity) {
-		return new SBVTailIndexBuilder(initialCapacity);
-	}
+    public SBVConcatTailArrayBuilder(int initialCapacity) {
+        super(initialCapacity);
+    }
+
+    @Override
+    protected TailBuilder newTailBuilder(StringBuilder tails) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    protected TailIndexBuilder newTailIndexBuilder(int initialCapacity) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

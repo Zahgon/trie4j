@@ -23,221 +23,190 @@ import java.io.Writer;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.NoSuchElementException;
-
 import org.trie4j.util.Pair;
 
-public abstract class AbstractTermIdMapTrie<T>
-implements Externalizable, MapTrie<T>{
-	protected AbstractTermIdMapTrie() {
-	}
+public abstract class AbstractTermIdMapTrie<T> implements Externalizable, MapTrie<T> {
 
-	protected AbstractTermIdMapTrie(TermIdTrie trie) {
-		this.trie = trie;
-	}
+    protected AbstractTermIdMapTrie() {
+    }
 
-	@Override
-	public int nodeSize() {
-		return trie.nodeSize();
-	}
+    protected AbstractTermIdMapTrie(TermIdTrie trie) {
+        this.trie = trie;
+    }
 
-	@Override
-	public boolean contains(String word) {
-		return trie.contains(word);
-	}
+    @Override
+    public int nodeSize() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Iterable<String> commonPrefixSearch(String query) {
-		return trie.commonPrefixSearch(query);
-	}
+    @Override
+    public boolean contains(String word) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@SuppressWarnings("deprecation")
-	@Override
-	public int findWord(CharSequence chars, int start, int end,
-			StringBuilder word) {
-		return trie.findWord(chars, start, end, word);
-	}
+    @Override
+    public Iterable<String> commonPrefixSearch(String query) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public int findShortestWord(CharSequence chars, int start, int end,
-			StringBuilder word) {
-		return trie.findShortestWord(chars, start, end, word);
-	}
+    @SuppressWarnings("deprecation")
+    @Override
+    public int findWord(CharSequence chars, int start, int end, StringBuilder word) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public int findLongestWord(CharSequence chars, int start, int end,
-			StringBuilder word) {
-		return trie.findLongestWord(chars, start, end, word);
-	}
+    @Override
+    public int findShortestWord(CharSequence chars, int start, int end, StringBuilder word) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Iterable<String> predictiveSearch(String prefix) {
-		return trie.predictiveSearch(prefix);
-	}
+    @Override
+    public int findLongestWord(CharSequence chars, int start, int end, StringBuilder word) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void insert(String word) {
-		trie.insert(word);
-	}
+    @Override
+    public Iterable<String> predictiveSearch(String prefix) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public int size() {
-		return trie.size();
-	}
+    @Override
+    public void insert(String word) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void trimToSize() {
-		trie.trimToSize();
-	}
+    @Override
+    public int size() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void dump(Writer writer) throws IOException {
-		trie.dump(writer);
-	}
+    @Override
+    public void trimToSize() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void freeze() {
-		trie.freeze();
-	}
+    @Override
+    public void dump(Writer writer) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public class MapNodeAdapter implements MapNode<T>{
-		public MapNodeAdapter(TermIdNode orig){
-			this.orig = orig;
-		}
+    @Override
+    public void freeze() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		@Override
-		public char[] getLetters() {
-			return orig.getLetters();
-		}
+    public class MapNodeAdapter implements MapNode<T> {
 
-		@Override
-		public boolean isTerminate() {
-			return orig.isTerminate();
-		}
+        public MapNodeAdapter(TermIdNode orig) {
+            this.orig = orig;
+        }
 
-		@Override
-		public MapNode<T> getChild(char c) {
-			return new MapNodeAdapter(orig.getChild(c));
-		}
+        @Override
+        public char[] getLetters() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		@Override
-		@SuppressWarnings("unchecked")
-		public MapNode<T>[] getChildren() {
-			TermIdNode[] origArray = orig.getChildren();
-			MapNode<T>[] ret = new MapNode[origArray.length];
-			for(int i = 0; i < ret.length; i++){
-				ret[i] = new MapNodeAdapter(origArray[i]);
-			}
-			return ret;
-		}
+        @Override
+        public boolean isTerminate() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		@Override
-		@SuppressWarnings("unchecked")
-		public T getValue() {
-			return (T)values[orig.getTermId()];
-		}
+        @Override
+        public MapNode<T> getChild(char c) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		@Override
-		public void setValue(T value) {
-			values[orig.getTermId()] = value;
-		}
+        @Override
+        @SuppressWarnings("unchecked")
+        public MapNode<T>[] getChildren() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		private TermIdNode orig;
-	}
-	@Override
-	public MapNode<T> getRoot() {
-		return new MapNodeAdapter(trie.getRoot());
-	}
+        @Override
+        @SuppressWarnings("unchecked")
+        public T getValue() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-	@Override
-	@SuppressWarnings("unchecked")
-	public T get(String text) {
-		int id = trie.getTermId(text);
-		if(id < 0) return null;
-		return (T)values[id];
-	}
+        @Override
+        public void setValue(T value) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-	@Override
-	@SuppressWarnings("unchecked")
-	public T put(String text, T value){
-		int id = trie.getTermId(text);
-		if(id < 0){
-			throw new NoSuchElementException();
-		}
-		T ret = (T)values[id];
-		values[id] = value;
-		return ret;
-	}
+        private TermIdNode orig;
+    }
 
-	@Override
-	public T insert(String word, T value) {
-		throw new UnsupportedOperationException();
-	}
+    @Override
+    public MapNode<T> getRoot() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private class IterableAdapter extends org.trie4j.util.IterableAdapter<Pair<String, Integer>, Map.Entry<String, T>>{
-		public IterableAdapter(Iterable<Pair<String, Integer>> iterable) {
-			super(iterable);
-		}
-		@Override
-		protected Entry<String, T> convert(final Pair<String, Integer> value) {
-			return new Map.Entry<String, T>() {
-				@Override
-				public String getKey() {
-					return value.getFirst();
-				}
-				@Override
-				@SuppressWarnings("unchecked")
-				public T getValue() {
-					return (T)values[value.getSecond()];
-				}
-				@Override
-				public T setValue(T v) {
-					T ret = getValue();
-					values[value.getSecond()] = v;
-					return ret;
-				}
-			};
-		}
-	}
+    @Override
+    @SuppressWarnings("unchecked")
+    public T get(String text) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Iterable<Map.Entry<String, T>> commonPrefixSearchEntries(final String query) {
-		return new IterableAdapter(trie.commonPrefixSearchWithTermId(query));
-	}
+    @Override
+    @SuppressWarnings("unchecked")
+    public T put(String text, T value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Iterable<Entry<String, T>> predictiveSearchEntries(String prefix) {
-		return new IterableAdapter(trie.predictiveSearchWithTermId(prefix));
-	}
+    @Override
+    public T insert(String word, T value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void readExternal(ObjectInput in)
-	throws IOException, ClassNotFoundException {
-		trie = (TermIdTrie)in.readObject();
-		values = (Object[])in.readObject();
-	}
+    private class IterableAdapter extends org.trie4j.util.IterableAdapter<Pair<String, Integer>, Map.Entry<String, T>> {
 
-	@Override
-	public void writeExternal(ObjectOutput out) throws IOException {
-		out.writeObject(trie);
-		out.writeObject(values);
-	}
+        public IterableAdapter(Iterable<Pair<String, Integer>> iterable) {
+            super(iterable);
+        }
 
-	public TermIdTrie getTrie() {
-		return trie;
-	}
+        @Override
+        protected Entry<String, T> convert(final Pair<String, Integer> value) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 
-	protected void setTrie(TermIdTrie trie) {
-		this.trie = trie;
-	}
+    @Override
+    public Iterable<Map.Entry<String, T>> commonPrefixSearchEntries(final String query) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public Object[] getValues(){
-		return values;
-	}
+    @Override
+    public Iterable<Entry<String, T>> predictiveSearchEntries(String prefix) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	protected void setValues(Object[] values){
-		this.values = values;
-	}
+    @Override
+    public void readExternal(ObjectInput in) throws IOException, ClassNotFoundException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private TermIdTrie trie;
-	private Object[] values = {};
+    @Override
+    public void writeExternal(ObjectOutput out) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public TermIdTrie getTrie() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    protected void setTrie(TermIdTrie trie) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Object[] getValues() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    protected void setValues(Object[] values) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private TermIdTrie trie;
+
+    private Object[] values = {};
 }

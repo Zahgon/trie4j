@@ -35,7 +35,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
-
 import org.trie4j.AbstractTermIdTrie;
 import org.trie4j.Node;
 import org.trie4j.TermIdNode;
@@ -52,611 +51,345 @@ import org.trie4j.util.BitSet;
 import org.trie4j.util.FastBitSet;
 import org.trie4j.util.Pair;
 
-public class TailDoubleArray extends AbstractTermIdTrie implements TermIdTrie, Externalizable{
-	public static interface TermNodeListener{
-		void listen(Node node, int nodeIndex);
-	}
+public class TailDoubleArray extends AbstractTermIdTrie implements TermIdTrie, Externalizable {
 
-	public TailDoubleArray(){
-	}
+    public static interface TermNodeListener {
 
-	public TailDoubleArray(Trie orig){
-		this(orig, new SuffixTrieTailArray());
-	}
+        void listen(Node node, int nodeIndex);
+    }
 
-	public TailDoubleArray(Trie orig, TailArrayBuilder tab){
-		this(orig, tab, new TermNodeListener(){
-			@Override
-			public void listen(Node node, int nodeIndex) {
-			}
-		});
-	}
+    public TailDoubleArray() {
+    }
 
-	@Override
-	public int nodeSize() {
-		return nodeSize;
-	}
+    public TailDoubleArray(Trie orig) {
+        this(orig, new SuffixTrieTailArray());
+    }
 
-	public TailDoubleArray(Trie orig, TailArrayBuilder tab, TermNodeListener listener){
-		size = orig.size();
-		nodeSize = orig.nodeSize();
-		int as = size;
-		if(as <= 1) as = 2;
-		base = new int[as];
-		Arrays.fill(base, BASE_EMPTY);
-		check = new int[as];
-		Arrays.fill(check, -1);
-		Arrays.fill(charToCode, (char)0);
+    public TailDoubleArray(Trie orig, TailArrayBuilder tab) {
+        this(orig, tab, new TermNodeListener() {
 
-		FastBitSet bs = new FastBitSet(orig.size() * 2);
-		build(orig.getRoot(), 0, tab, bs, listener);
-		term = new BytesRank1OnlySuccinctBitVector(bs.getBytes(), bs.size());
-		tailArray = tab.build();
-		base = Arrays.copyOf(base, last + chars.size());
-		check = Arrays.copyOf(check, last + chars.size());
-	}
+            @Override
+            public void listen(Node node, int nodeIndex) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        });
+    }
 
-	@Override
-	public int size() {
-		return size;
-	}
+    @Override
+    public int nodeSize() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public TermIdNode getRoot() {
-		return new TailDoubleArrayNode(0);
-	}
+    public TailDoubleArray(Trie orig, TailArrayBuilder tab, TermNodeListener listener) {
+        size = orig.size();
+        nodeSize = orig.nodeSize();
+        int as = size;
+        if (as <= 1)
+            as = 2;
+        base = new int[as];
+        Arrays.fill(base, BASE_EMPTY);
+        check = new int[as];
+        Arrays.fill(check, -1);
+        Arrays.fill(charToCode, (char) 0);
+        FastBitSet bs = new FastBitSet(orig.size() * 2);
+        build(orig.getRoot(), 0, tab, bs, listener);
+        term = new BytesRank1OnlySuccinctBitVector(bs.getBytes(), bs.size());
+        tailArray = tab.build();
+        base = Arrays.copyOf(base, last + chars.size());
+        check = Arrays.copyOf(check, last + chars.size());
+    }
 
-	public int[] getBase(){
-		return base;
-	}
+    @Override
+    public int size() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public int[] getCheck(){
-		return check;
-	}
+    @Override
+    public TermIdNode getRoot() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public BitSet getTerm() {
-		return term;
-	}
+    public int[] getBase() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public TailArray getTailArray(){
-		return tailArray;
-	}
+    public int[] getCheck() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private class TailDoubleArrayNode implements TermIdNode{
-		public TailDoubleArrayNode(int nodeId){
-			this.nodeId = nodeId;
-		}
+    public BitSet getTerm() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		public TailDoubleArrayNode(int nodeId, char firstChar){
-			this.nodeId = nodeId;
-			this.firstChar = firstChar;
-		}
+    public TailArray getTailArray() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		@Override
-		public boolean isTerminate() {
-			return term.get(nodeId);
-		}
+    private class TailDoubleArrayNode implements TermIdNode {
 
-		@Override
-		public int getTermId() {
-			return term.get(nodeId) ? term.rank1(nodeId) - 1 : -1;
-		}
+        public TailDoubleArrayNode(int nodeId) {
+            this.nodeId = nodeId;
+        }
 
-		@Override
-		public char[] getLetters() {
-			StringBuilder ret = new StringBuilder();
-			ret.append(firstChar);
-			TailUtil.appendChars(
-					tailArray.newIterator(tailArray.getIteratorOffset(nodeId)),
-					ret);
-			return ret.toString().toCharArray();
-		}
+        public TailDoubleArrayNode(int nodeId, char firstChar) {
+            this.nodeId = nodeId;
+            this.firstChar = firstChar;
+        }
 
-		@Override
-		public TermIdNode[] getChildren() {
-			List<TermIdNode> ret = new ArrayList<TermIdNode>();
-			int b = base[nodeId];
-			for(char c : chars){
-				int code = charToCode[c];
-				int nid = b + code;
-				if(nid >= 0 && nid < check.length && check[nid] == nodeId){
-					ret.add(new TailDoubleArrayNode(nid, c));
-				}
-			}
-			return ret.toArray(emptyNodes);
-		}
+        @Override
+        public boolean isTerminate() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		@Override
-		public TailDoubleArrayNode getChild(char c) {
-			int nid = base[nodeId] + charToCode[c];
-			if(0 <= nid && nid < check.length && check[nid] == nodeId) return new TailDoubleArrayNode(nid, c);
-			return null;
-		}
+        @Override
+        public int getTermId() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		private char firstChar = 0;
-		private int nodeId;
-	}
+        @Override
+        public char[] getLetters() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-	@Override
-	public int getTermId(String text) {
-		int nodeIndex = 0; // root
-		TailCharIterator it = tailArray.newIterator();
-		int checkLen = check.length;
-		int n = text.length();
-		for(int i = 0; i < n; i++){
-			char cid = charToCode[text.charAt(i)];
-			if(cid == 0) return -1;
-			int next = base[nodeIndex] + cid;
-			if(next < 0 || checkLen <= next || check[next] != nodeIndex) return -1;
-			nodeIndex = next;
-			int ti = tailArray.getIteratorOffset(nodeIndex);
-			if(ti == -1) continue;
-			it.setIndex(ti);
-			while(it.hasNext()){
-				i++;
-				if(i == n) return -1;
-				if(text.charAt(i) != it.next()) return -1;
-			}
-		}
-		return term.get(nodeIndex) ? term.rank1(nodeIndex) - 1 : -1;
-	}
+        @Override
+        public TermIdNode[] getChildren() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-	@Override
-	public Iterable<Pair<String, Integer>> commonPrefixSearchWithTermId(String query) {
-		List<Pair<String, Integer>> ret = new ArrayList<Pair<String, Integer>>();
-		int charsLen = query.length();
-		int ci = 0;
-		int ni = 0;
-		TailCharIterator it = tailArray.newIterator();
-		for(; ci < charsLen; ci++){
-			int cid = findCharId(query.charAt(ci));
-			if(cid == -1) return ret;
-			int b = base[ni];
-			if(b == BASE_EMPTY) return ret;
-			int next = b + cid;
-			if(next < 0 || check.length <= next || check[next] != ni) return ret;
-			ni = next;
-			int ti = tailArray.getIteratorOffset(ni);
-			if(ti != -1){
-				it.setIndex(ti);
-				while(it.hasNext()){
-					char c = it.next();
-					ci++;
-					if(ci >= charsLen) return ret;
-					if(c != query.charAt(ci)) return ret;
-				}
-			}
-			if(term.get(ni)) ret.add(Pair.create(
-					query.substring(0, ci + 1),
-					term.rank1(ni) - 1
-					));
-		}
-		return ret;
-	}
+        @Override
+        public TailDoubleArrayNode getChild(char c) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-	@Override
-	public Iterable<Pair<String, Integer>> predictiveSearchWithTermId(String prefix) {
-		Set<Pair<String, Integer>> ret = new TreeSet<Pair<String, Integer>>(
-				new Comparator<Pair<String, Integer>>() {
-					@Override
-					public int compare(
-							Pair<String, Integer> o1,
-							Pair<String, Integer> o2) {
-						return o1.getFirst().compareTo(o2.getFirst());
-					}
-				});
-		StringBuilder current = new StringBuilder();
-		char[] chars = prefix.toCharArray();
-		int charsLen = chars.length;
-		int checkLen = check.length;
-		int nodeIndex = 0;
-		TailCharIterator it = tailArray.newIterator();
-		for(int i = 0; i < chars.length; i++){
-			int ti = tailArray.getIteratorOffset(nodeIndex);
-			if(ti != -1){
-				int first = i;
-				it.setIndex(ti);
-				do{
-					if(!it.hasNext()) break;
-					if(it.next() != chars[i]) return ret;
-					i++;
-				} while(i < charsLen);
-				if(i >= charsLen) break;
-				current.append(chars, first, i - first);
-			}
-			int cid = findCharId(chars[i]);
-			if(cid == -1) return ret;
-			int next = base[nodeIndex] + cid;
-			if(next < 0 || checkLen <= next || check[next] != nodeIndex) return ret;
-			nodeIndex = next;
-			current.append(chars[i]);
-		}
-		Deque<Pair<Integer, char[]>> q = new LinkedList<Pair<Integer,char[]>>();
-		q.add(Pair.create(nodeIndex, current.toString().toCharArray()));
-		while(!q.isEmpty()){
-			Pair<Integer, char[]> p = q.pop();
-			int ni = p.getFirst();
-			StringBuilder buff = new StringBuilder().append(p.getSecond());
-			tailArray.getChars(buff, ni);
-			if(term.get(ni)){
-				ret.add(Pair.create(
-					buff.toString(),
-					term.rank1(ni) - 1));
-			}
-			int b = base[ni];
-			if(b == BASE_EMPTY) continue;
-			for(char v : this.chars){
-				int next = b + charToCode[v];
-				if(next < 0 || checkLen <= next || check[next] != ni) continue;
-				StringBuilder bu = new StringBuilder(buff);
-				bu.append(v);
-				q.push(Pair.create(next, bu.toString().toCharArray()));
-			}
-		}
-		return ret;
-	}
+        private char firstChar = 0;
 
-	@Override
-	public void writeExternal(ObjectOutput out) throws IOException {
-		out.writeInt(size);
-		out.writeInt(nodeSize);
-		out.writeInt(base.length);
-		for(int v : base){
-			out.writeInt(v);
-		}
-		for(int v : check){
-			out.writeInt(v);
-		}
-		out.writeObject(term);
-		out.writeObject(tailArray);
-		out.writeInt(firstEmptyCheck);
-		out.writeInt(chars.size());
-		for(char c : chars){
-			out.writeChar(c);
-			out.writeChar(charToCode[c]);
-		}
-	}
+        private int nodeId;
+    }
 
-	public void save(OutputStream os) throws IOException{
-		ObjectOutputStream out = new ObjectOutputStream(os);
-		try{
-			writeExternal(out);
-		} finally{
-			out.flush();
-		}
-	}
+    @Override
+    public int getTermId(String text) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void readExternal(ObjectInput in)
-	throws ClassNotFoundException, IOException{
-		size = in.readInt();
-		nodeSize = in.readInt();
-		int len = in.readInt();
-		base = new int[len];
-		for(int i = 0; i < len; i++){
-			base[i] = in.readInt();
-		}
-		check = new int[len];
-		for(int i = 0; i < len; i++){
-			check[i] = in.readInt();
-		}
-		term = (SuccinctBitVector)in.readObject();
-		tailArray = (TailArray)in.readObject();
-		firstEmptyCheck = in.readInt();
-		int n = in.readInt();
-		for(int i = 0; i < n; i++){
-			char c = in.readChar();
-			char v = in.readChar();
-			chars.add(c);
-			charToCode[c] = v;
-		}
-	}
+    @Override
+    public Iterable<Pair<String, Integer>> commonPrefixSearchWithTermId(String query) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void load(InputStream is) throws IOException{
-		try{
-			readExternal(new ObjectInputStream(is));
-		} catch(ClassNotFoundException e){
-			throw new IOException(e);
-		}
-	}
+    @Override
+    public Iterable<Pair<String, Integer>> predictiveSearchWithTermId(String prefix) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void dump(Writer w){
-		PrintWriter writer = new PrintWriter(w);
-		try{
-			int n = Math.min(16, base.length);
-			writer.println("--- dump " + getClass().getSimpleName() + " ---");
-			writer.println("array size: " + base.length);
-			writer.println("last index of valid element: " + last);
-			int vc = 0;
-			for(int i = 0; i < base.length; i++){
-				if(base[i] != BASE_EMPTY || check[i] >= 0) vc++;
-			}
-			writer.println("valid elements: " + vc);
-			writer.print("      |");
-			for(int i = 0; i < n; i++){
-				writer.print(String.format("%3d|", i));
-			}
-			writer.println();
-			writer.print("|base |");
-			for(int i = 0; i < n; i++){
-				if(base[i] == BASE_EMPTY){
-					writer.print("N/A|");
-				} else{
-					writer.print(String.format("%3d|", base[i]));
-				}
-			}
-			writer.println();
-			writer.print("|check|");
-			for(int i = 0; i < n; i++){
-				if(check[i] < 0){
-					writer.print("N/A|");
-				} else{
-					writer.print(String.format("%3d|", check[i]));
-				}
-			}
-			writer.println();
-/*			writer.print("|tail |");
-			for(int i = 0; i < 16; i++){
-				if(tailArray.[i] < 0){
-					writer.print("N/A|");
-				} else{
-					writer.print(String.format("%3d|", tail[i]));
-				}
-			}
-			writer.println();
-*/			writer.print("|term |");
-			for(int i = 0; i < n; i++){
-				writer.print(String.format("%3d|", term.get(i) ? 1 : 0));
-			}
-			writer.println();
-/*			int count = 0;
-			for(int i : tail){
-				if(i != -1) count++;
-			}
-			writer.println("tail count: " + count);
-			writer.println();
-			writer.print("tails: [");
-			char[] tailChars = tails.subSequence(0, Math.min(tails.length(), 64)).toString().toCharArray();
-			for(int i = 0; i < tailChars.length; i++){
-				char c = tailChars[i];
-				if(c == '\0'){
-					writer.print("\\0");
-					continue;
-				}
-				if(c == '\1'){
-					int index = tailChars[i + 1] + (tailChars[i + 2] << 16);
-					i += 2;
-					writer.print(String.format("\\1(%d)", index));
-					continue;
-				}
-				writer.print(c);
-			}
-			writer.println("]");
-			writer.print("tailBuf size: " + tails.length());
-			if(tails instanceof StringBuilder){
-				writer.print("(capacity: " + ((StringBuilder)tails).capacity() + ")");
-			}
-			writer.println();
-*/			{
-				writer.print("chars: ");
-				int c = 0;
-				for(char e : chars){
-					writer.print(String.format("%c:%d,", e, (int)charToCode[e]));
-					c++;
-					if(c > 16) break;
-				}
-				writer.println();
-				writer.println("chars count: " + chars.size());
-			}
-			{
-				writer.println("calculating max and min base.");
-				int min = Integer.MAX_VALUE;
-				int max = Integer.MIN_VALUE;
-				int maxDelta = Integer.MIN_VALUE;
-				for(int i = 0; i < base.length; i++){
-					int b = base[i];
-					if(b == BASE_EMPTY) continue;
-					min = Math.min(min, b);
-					max = Math.max(max, b);
-					maxDelta = Math.max(maxDelta, Math.abs(i - b));
-				}
-				writer.println("maxDelta: " + maxDelta);
-				writer.println("max: " + max);
-				writer.println("min: " + min);
-			}
-			{
-				writer.println("calculating min check.");
-				int min = Integer.MAX_VALUE;
-				for(int i = 0; i < base.length; i++){
-					int b = check[i];
-					min = Math.min(min, b);
-				}
-				writer.println("min: " + min);
-			}
-			writer.println();
-		} finally{
-			writer.flush();
-		}
-	}
+    @Override
+    public void writeExternal(ObjectOutput out) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void trimToSize(){
-		int sz = last + 1 + 0xFFFF;
-		base = Arrays.copyOf(base, sz);
-		check = Arrays.copyOf(check, sz);
-	}
+    public void save(OutputStream os) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private void build(Node node, int nodeIndex, TailArrayBuilder tailArrayBuilder,
-			FastBitSet bs, TermNodeListener listener){
-		// letters
-		char[] letters = node.getLetters();
-		if(letters.length > 1){
-			tailArrayBuilder.append(nodeIndex, letters, 1, letters.length - 1);
-		}
-		if(node.isTerminate()){
-			bs.set(nodeIndex);
-			listener.listen(node, nodeIndex);
-		} else{
-			bs.unsetIfLE(nodeIndex);
-		}
+    @Override
+    public void readExternal(ObjectInput in) throws ClassNotFoundException, IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		// children
-		Node[] children = node.getChildren();
-		int childrenLen = children.length;
-		if(childrenLen == 0) return;
-		int[] heads = new int[childrenLen];
-		int maxHead = 0;
-		int minHead = Integer.MAX_VALUE;
-		for(int i = 0; i < childrenLen; i++){
-			heads[i] = getCharId(children[i].getLetters()[0]);
-			maxHead = Math.max(maxHead, heads[i]);
-			minHead = Math.min(minHead, heads[i]);
-		}
+    public void load(InputStream is) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		int offset = findInsertOffset(heads, minHead, maxHead);
-		base[nodeIndex] = offset;
-		for(int cid : heads){
-			setCheck(offset + cid, nodeIndex);
-		}
-/*
+    @Override
+    public void dump(Writer w) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public void trimToSize() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private void build(Node node, int nodeIndex, TailArrayBuilder tailArrayBuilder, FastBitSet bs, TermNodeListener listener) {
+        // letters
+        char[] letters = node.getLetters();
+        if (letters.length > 1) {
+            tailArrayBuilder.append(nodeIndex, letters, 1, letters.length - 1);
+        }
+        if (node.isTerminate()) {
+            bs.set(nodeIndex);
+            listener.listen(node, nodeIndex);
+        } else {
+            bs.unsetIfLE(nodeIndex);
+        }
+        // children
+        Node[] children = node.getChildren();
+        int childrenLen = children.length;
+        if (childrenLen == 0)
+            return;
+        int[] heads = new int[childrenLen];
+        int maxHead = 0;
+        int minHead = Integer.MAX_VALUE;
+        for (int i = 0; i < childrenLen; i++) {
+            heads[i] = getCharId(children[i].getLetters()[0]);
+            maxHead = Math.max(maxHead, heads[i]);
+            minHead = Math.min(minHead, heads[i]);
+        }
+        int offset = findInsertOffset(heads, minHead, maxHead);
+        base[nodeIndex] = offset;
+        for (int cid : heads) {
+            setCheck(offset + cid, nodeIndex);
+        }
+        /*
 		for(int i = 0; i < children.length; i++){
 			build(children[i], offset + heads[i]);
 		}
 /*/
-		// sort children by children's children count.
-		Map<Integer, List<Pair<Node, Integer>>> nodes = new TreeMap<Integer, List<Pair<Node, Integer>>>(new Comparator<Integer>() {
-			@Override
-			public int compare(Integer arg0, Integer arg1) {
-				return arg0 - arg1;//arg1 - arg0;
-			}
-		});
-		for(int i = 0; i < children.length; i++){
-			Node[] c = children[i].getChildren();
-			int n = 0;
-			if(c != null){
-				n = c.length;
-			}
-			List<Pair<Node, Integer>> p = nodes.get(n);
-			if(p == null){
-				p = new ArrayList<Pair<Node, Integer>>();
-				nodes.put(n, p);
-			}
-			p.add(Pair.create(children[i], heads[i]));
-		}
-		for(Map.Entry<Integer, List<Pair<Node, Integer>>> e : nodes.entrySet()){
-			for(Pair<Node, Integer> e2 : e.getValue()){
-				build(e2.getFirst(), e2.getSecond() + offset, tailArrayBuilder,
-						bs, listener);
-			}
-		}
-//*/
-	}
+        // sort children by children's children count.
+        Map<Integer, List<Pair<Node, Integer>>> nodes = new TreeMap<Integer, List<Pair<Node, Integer>>>(new Comparator<Integer>() {
 
-	private int findInsertOffset(int[] heads, int minHead, int maxHead){
-		for(int empty = findFirstEmptyCheck(); ; empty = findNextEmptyCheck(empty)){
-			int offset = empty - minHead;
-			if((offset + maxHead) >= check.length){
-				extend(offset + maxHead);
-			}
-			// find space
-			boolean found = true;
-			for(int cid : heads){
-				if(check[offset + cid] >= 0){
-					found = false;
-					break;
-				}
-			}
-			if(found) return offset;
-		}
-	}
+            @Override
+            public int compare(Integer arg0, Integer arg1) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        });
+        for (int i = 0; i < children.length; i++) {
+            Node[] c = children[i].getChildren();
+            int n = 0;
+            if (c != null) {
+                n = c.length;
+            }
+            List<Pair<Node, Integer>> p = nodes.get(n);
+            if (p == null) {
+                p = new ArrayList<Pair<Node, Integer>>();
+                nodes.put(n, p);
+            }
+            p.add(Pair.create(children[i], heads[i]));
+        }
+        for (Map.Entry<Integer, List<Pair<Node, Integer>>> e : nodes.entrySet()) {
+            for (Pair<Node, Integer> e2 : e.getValue()) {
+                build(e2.getFirst(), e2.getSecond() + offset, tailArrayBuilder, bs, listener);
+            }
+        }
+        //*/
+    }
 
-	private int getCharId(char c){
-		char v = charToCode[c];
-		if(v != 0) return v;
-		v = (char)(chars.size() + 1);
-		chars.add(c);
-		charToCode[c] = v;
-		return v;
-	}
+    private int findInsertOffset(int[] heads, int minHead, int maxHead) {
+        for (int empty = findFirstEmptyCheck(); ; empty = findNextEmptyCheck(empty)) {
+            int offset = empty - minHead;
+            if ((offset + maxHead) >= check.length) {
+                extend(offset + maxHead);
+            }
+            // find space
+            boolean found = true;
+            for (int cid : heads) {
+                if (check[offset + cid] >= 0) {
+                    found = false;
+                    break;
+                }
+            }
+            if (found)
+                return offset;
+        }
+    }
 
-	private int findCharId(char c){
-		char v = charToCode[c];
-		if(v != 0) return v;
-		return -1;
-	}
+    private int getCharId(char c) {
+        char v = charToCode[c];
+        if (v != 0)
+            return v;
+        v = (char) (chars.size() + 1);
+        chars.add(c);
+        charToCode[c] = v;
+        return v;
+    }
 
-	private void extend(int i){
-		int sz = base.length;
-		int nsz = Math.max(i + 0xFFFF, (int)(sz * 1.5));
-//		System.out.println("extend to " + nsz);
-		base = Arrays.copyOf(base, nsz);
-		Arrays.fill(base, sz, nsz, BASE_EMPTY);
-		check = Arrays.copyOf(check, nsz);
-		Arrays.fill(check, sz, nsz, -1);
-	}
+    private int findCharId(char c) {
+        char v = charToCode[c];
+        if (v != 0)
+            return v;
+        return -1;
+    }
 
-	private int findFirstEmptyCheck(){
-		int i = firstEmptyCheck;
-		while(check[i] >= 0 || base[i] != BASE_EMPTY){
-			i++;
-		}
-		firstEmptyCheck = i;
-		return i;
-	}
+    private void extend(int i) {
+        int sz = base.length;
+        int nsz = Math.max(i + 0xFFFF, (int) (sz * 1.5));
+        //		System.out.println("extend to " + nsz);
+        base = Arrays.copyOf(base, nsz);
+        Arrays.fill(base, sz, nsz, BASE_EMPTY);
+        check = Arrays.copyOf(check, nsz);
+        Arrays.fill(check, sz, nsz, -1);
+    }
 
-	private int findNextEmptyCheck(int i){
-/*
+    private int findFirstEmptyCheck() {
+        int i = firstEmptyCheck;
+        while (check[i] >= 0 || base[i] != BASE_EMPTY) {
+            i++;
+        }
+        firstEmptyCheck = i;
+        return i;
+    }
+
+    private int findNextEmptyCheck(int i) {
+        /*
 		for(i++; i < check.length; i++){
 			if(check[i] < 0) return i;
 		}
 		extend(i);
 		return i;
 /*/
-		int d = check[i] * -1;
-		if(d <= 0){
-			throw new RuntimeException();
-		}
-		int prev = i;
-		i += d;
-		if(i >= check.length){
-			extend(i);
-			return i;
-		}
-		if(check[i] < 0){
-			return i;
-		}
-		for(i++; i < check.length; i++){
-			if(check[i] < 0){
-				check[prev] = prev - i;
-				return i;
-			}
-		}
-		extend(i);
-		check[prev] = prev - i;
-		return i;
-//*/
-	}
+        int d = check[i] * -1;
+        if (d <= 0) {
+            throw new RuntimeException();
+        }
+        int prev = i;
+        i += d;
+        if (i >= check.length) {
+            extend(i);
+            return i;
+        }
+        if (check[i] < 0) {
+            return i;
+        }
+        for (i++; i < check.length; i++) {
+            if (check[i] < 0) {
+                check[prev] = prev - i;
+                return i;
+            }
+        }
+        extend(i);
+        check[prev] = prev - i;
+        return i;
+        //*/
+    }
 
-	private void setCheck(int index, int value){
-		if(firstEmptyCheck == index){
-			firstEmptyCheck = findNextEmptyCheck(firstEmptyCheck);
-		}
-		check[index] = value;
-		last = Math.max(last, index);
-	}
+    private void setCheck(int index, int value) {
+        if (firstEmptyCheck == index) {
+            firstEmptyCheck = findNextEmptyCheck(firstEmptyCheck);
+        }
+        check[index] = value;
+        last = Math.max(last, index);
+    }
 
-	private int size;
-	private int nodeSize;
-	private int[] base;
-	private int[] check;
-	private int firstEmptyCheck = 1;
-	private int last;
-	private SuccinctBitVector term;
-	private TailArray tailArray;
-	private Set<Character> chars = new TreeSet<Character>();
-	private char[] charToCode = new char[Character.MAX_VALUE+1];
-	private static final TermIdNode[] emptyNodes = {};
-	private static final int BASE_EMPTY = Integer.MAX_VALUE;
+    private int size;
 
+    private int nodeSize;
+
+    private int[] base;
+
+    private int[] check;
+
+    private int firstEmptyCheck = 1;
+
+    private int last;
+
+    private SuccinctBitVector term;
+
+    private TailArray tailArray;
+
+    private Set<Character> chars = new TreeSet<Character>();
+
+    private char[] charToCode = new char[Character.MAX_VALUE + 1];
+
+    private static final TermIdNode[] emptyNodes = {};
+
+    private static final int BASE_EMPTY = Integer.MAX_VALUE;
 }

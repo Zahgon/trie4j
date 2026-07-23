@@ -19,106 +19,93 @@ import java.io.Externalizable;
 import java.io.IOException;
 import java.io.ObjectInput;
 import java.io.ObjectOutput;
-
 import org.trie4j.bv.BitVector01Divider;
 import org.trie4j.bv.BytesSuccinctBitVector;
 import org.trie4j.bv.BytesRank0OnlySuccinctBitVector;
 import org.trie4j.bv.SuccinctBitVector;
 import org.trie4j.util.Range;
 
-public class LOUDSPPBvTree
-implements Externalizable, BvTree{
-	public LOUDSPPBvTree() {
-		this(0);
-	}
+public class LOUDSPPBvTree implements Externalizable, BvTree {
 
-	public LOUDSPPBvTree(int initialNodeCapacity) {
-		r0 = new BytesRank0OnlySuccinctBitVector(initialNodeCapacity);
-		r1 = new BytesSuccinctBitVector(initialNodeCapacity);
-		divider = new BitVector01Divider(r0, r1);
-	}
+    public LOUDSPPBvTree() {
+        this(0);
+    }
 
-	/**
-	 * 
-	 * @param divider
-	 * @param r0 SBV for r0. Only rank0 method of this sbv will be invoked.
-	 * @param r1
-	 */
-	public LOUDSPPBvTree(BitVector01Divider divider,
-			SuccinctBitVector r0, SuccinctBitVector r1) {
-		this.divider = divider;
-		this.r0 = r0;
-		this.r1 = r1;
-		divider.setVectors(r0, r1);
-	}
+    public LOUDSPPBvTree(int initialNodeCapacity) {
+        r0 = new BytesRank0OnlySuccinctBitVector(initialNodeCapacity);
+        r1 = new BytesSuccinctBitVector(initialNodeCapacity);
+        divider = new BitVector01Divider(r0, r1);
+    }
 
-	public LOUDSPPBvTree(
-			SuccinctBitVector r0, SuccinctBitVector r1) {
-		this.divider = new BitVector01Divider();
-		this.r0 = r0;
-		this.r1 = r1;
-		divider.setVectors(r0, r1);
-	}
+    /**
+     * @param divider
+     * @param r0 SBV for r0. Only rank0 method of this sbv will be invoked.
+     * @param r1
+     */
+    public LOUDSPPBvTree(BitVector01Divider divider, SuccinctBitVector r0, SuccinctBitVector r1) {
+        this.divider = divider;
+        this.r0 = r0;
+        this.r1 = r1;
+        divider.setVectors(r0, r1);
+    }
 
-	public BitVector01Divider getDivider() {
-		return divider;
-	}
+    public LOUDSPPBvTree(SuccinctBitVector r0, SuccinctBitVector r1) {
+        this.divider = new BitVector01Divider();
+        this.r0 = r0;
+        this.r1 = r1;
+        divider.setVectors(r0, r1);
+    }
 
-	public SuccinctBitVector getR0() {
-		return r0;
-	}
+    public BitVector01Divider getDivider() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public SuccinctBitVector getR1() {
-		return r1;
-	}
+    public SuccinctBitVector getR0() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public String toString() {
-		return "r0: " + r0.toString() + "  r1: " + r1.toString();
-	}
+    public SuccinctBitVector getR1() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void appendChild() {
-		divider.append1();
-	}
-	
-	@Override
-	public void appendSelf() {
-		divider.append0();
-	}
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void getChildNodeIds(int selfNodeId, Range range) {
-		if(r0.isZero(selfNodeId)){
-			int start = r1.select0(r0.rank0(selfNodeId)) + 1;
-			range.set(start, r1.next0(start) + 1);
-			return;
-		}
-		range.set(-1, -1);
-	}
-	
-	@Override
-	public void trimToSize() {
-		r0.trimToSize();
-		r1.trimToSize();
-	}
+    @Override
+    public void appendChild() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void readExternal(ObjectInput in)
-	throws ClassNotFoundException, IOException {
-		divider.readExternal(in);
-		r0 = (SuccinctBitVector)in.readObject();
-		r1 = (SuccinctBitVector)in.readObject();
-	}
+    @Override
+    public void appendSelf() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void writeExternal(ObjectOutput out) throws IOException {
-		divider.writeExternal(out);
-		out.writeObject(r0);
-		out.writeObject(r1);
-	}
+    @Override
+    public void getChildNodeIds(int selfNodeId, Range range) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private BitVector01Divider divider;
-	private SuccinctBitVector r0;
-	private SuccinctBitVector r1;
+    @Override
+    public void trimToSize() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public void readExternal(ObjectInput in) throws ClassNotFoundException, IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public void writeExternal(ObjectOutput out) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private BitVector01Divider divider;
+
+    private SuccinctBitVector r0;
+
+    private SuccinctBitVector r1;
 }

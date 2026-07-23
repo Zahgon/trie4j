@@ -2,31 +2,18 @@ package org.trie4j.util;
 
 import java.util.Iterator;
 
-public abstract class IterableAdapter<T, U> implements Iterable<U>{
-	public IterableAdapter(Iterable<T> orig) {
-		this.orig = orig;
-	}
+public abstract class IterableAdapter<T, U> implements Iterable<U> {
 
-	@Override
-	public Iterator<U> iterator() {
-		final Iterator<T> it = orig.iterator();
-		return new Iterator<U>(){
-			@Override
-			public boolean hasNext() {
-				return it.hasNext();
-			}
-			@Override
-			public U next() {
-				return convert(it.next());
-			}
-			@Override
-			public void remove() {
-				it.remove();
-			};
-		};
-	}
+    public IterableAdapter(Iterable<T> orig) {
+        this.orig = orig;
+    }
 
-	protected abstract U convert(T value);
+    @Override
+    public Iterator<U> iterator() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private Iterable<T> orig;
+    protected abstract U convert(T value);
+
+    private Iterable<T> orig;
 }

@@ -17,117 +17,108 @@ package org.trie4j.patricia;
 
 import java.io.Serializable;
 import java.util.Map;
-
 import org.trie4j.MapTrie;
 import org.trie4j.util.Pair;
 
-public class MapPatriciaTrie<T>
-extends PatriciaTrie
-implements Serializable, MapTrie<T>{
-	@Override
-	@SuppressWarnings("unchecked")
-	public MapPatriciaTrieNode<T> getRoot(){
-		return (MapPatriciaTrieNode<T>)super.getRoot();
-	}
+public class MapPatriciaTrie<T> extends PatriciaTrie implements Serializable, MapTrie<T> {
 
-	@Override
-	@SuppressWarnings("unchecked")
-	public T insert(String text, T value){
-		MapPatriciaTrieNode<T> node = (MapPatriciaTrieNode<T>)insert(getRoot(), text, 0);
-		T ret = node.getValue();
-		node.setValue(value);
-		return ret;
-	}
+    @Override
+    @SuppressWarnings("unchecked")
+    public MapPatriciaTrieNode<T> getRoot() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public T get(String word) {
-		MapPatriciaTrieNode<T> node = getNode(word);
-		if(node == null) return null;
-		return node.getValue();
-	}
+    @Override
+    @SuppressWarnings("unchecked")
+    public T insert(String text, T value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public T put(String word, T value) {
-		MapPatriciaTrieNode<T> node = getNode(word);
-		if(node == null) return null;
-		T ret = node.getValue();
-		node.setValue(value);
-		return ret;
-	}
+    @Override
+    public T get(String word) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@SuppressWarnings("unchecked")
-	public MapPatriciaTrieNode<T> getNode(String text) {
-		return (MapPatriciaTrieNode<T>)super.getNode(text);
-	}
+    @Override
+    public T put(String word, T value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Iterable<Map.Entry<String, T>> commonPrefixSearchEntries(String query){
-		return new IterableAdapter(commonPrefixSearchWithNode(query));
-	}
+    @SuppressWarnings("unchecked")
+    public MapPatriciaTrieNode<T> getNode(String text) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Iterable<Map.Entry<String, T>> predictiveSearchEntries(String prefix) {
-		return new IterableAdapter(predictiveSearchWithNode(prefix));
-	}
+    @Override
+    public Iterable<Map.Entry<String, T>> commonPrefixSearchEntries(String query) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	protected MapPatriciaTrieNode<T> newNode() {
-		return new MapPatriciaTrieNode<T>();
-	}
+    @Override
+    public Iterable<Map.Entry<String, T>> predictiveSearchEntries(String prefix) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	@SuppressWarnings("unchecked")
-	protected PatriciaTrieNode newNode(char[] letters, PatriciaTrieNode source) {
-		return new MapPatriciaTrieNode<T>(letters, source.isTerminate(),
-				(MapPatriciaTrieNode<T>[])source.getChildren(), ((MapPatriciaTrieNode<T>)source).getValue());
-	}
+    @Override
+    protected MapPatriciaTrieNode<T> newNode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	protected MapPatriciaTrieNode<T> newNode(char[] letters, boolean terminated) {
-		return new MapPatriciaTrieNode<T>(letters, terminated);
-	}
+    @Override
+    @SuppressWarnings("unchecked")
+    protected PatriciaTrieNode newNode(char[] letters, PatriciaTrieNode source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	@SuppressWarnings("unchecked")
-	protected MapPatriciaTrieNode<T>[] newNodeArray(PatriciaTrieNode... nodes){
-		MapPatriciaTrieNode<T>[] ret = new MapPatriciaTrieNode[nodes.length];
-		System.arraycopy(nodes, 0, ret, 0, nodes.length);
-		return ret;
-	};
+    @Override
+    protected MapPatriciaTrieNode<T> newNode(char[] letters, boolean terminated) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private class Entry implements Map.Entry<String, T>{
-		public Entry(String key, MapPatriciaTrieNode<T> node) {
-			this.key = key;
-			this.node = node;
-		}
-	
-		@Override
-		public String getKey() {
-			return key;
-		}
-		public T getValue() {
-			return node.getValue();
-		}
-		@Override
-		public T setValue(T value) {
-			T ret = node.getValue();
-			node.setValue(value);
-			return ret;
-		}
-		private String key;
-		private MapPatriciaTrieNode<T> node;
-	}
+    @Override
+    @SuppressWarnings("unchecked")
+    protected MapPatriciaTrieNode<T>[] newNodeArray(PatriciaTrieNode... nodes) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private class IterableAdapter extends org.trie4j.util.IterableAdapter<Pair<String, PatriciaTrieNode>, Map.Entry<String, T>>{
-		public IterableAdapter(Iterable<Pair<String, PatriciaTrieNode>> orig){
-			super(orig);
-		}
-		@Override
-		@SuppressWarnings("unchecked")
-		protected Map.Entry<String, T> convert(Pair<String, PatriciaTrieNode> value) {
-			return new Entry(value.getFirst(), (MapPatriciaTrieNode<T>)value.getSecond());
-		}
-	}
+    private class Entry implements Map.Entry<String, T> {
 
-	private static final long serialVersionUID = 2165079531157534766L;
+        public Entry(String key, MapPatriciaTrieNode<T> node) {
+            this.key = key;
+            this.node = node;
+        }
+
+        @Override
+        public String getKey() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        public T getValue() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        public T setValue(T value) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        private String key;
+
+        private MapPatriciaTrieNode<T> node;
+    }
+
+    private class IterableAdapter extends org.trie4j.util.IterableAdapter<Pair<String, PatriciaTrieNode>, Map.Entry<String, T>> {
+
+        public IterableAdapter(Iterable<Pair<String, PatriciaTrieNode>> orig) {
+            super(orig);
+        }
+
+        @Override
+        @SuppressWarnings("unchecked")
+        protected Map.Entry<String, T> convert(Pair<String, PatriciaTrieNode> value) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
+
+    private static final long serialVersionUID = 2165079531157534766L;
 }

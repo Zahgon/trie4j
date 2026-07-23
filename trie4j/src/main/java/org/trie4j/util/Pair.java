@@ -16,38 +16,38 @@
 package org.trie4j.util;
 
 public class Pair<T, U> {
-	public static <T, U> Pair<T, U> create(T first, U second){
-		return new Pair<T, U>(first, second);
-	}
 
-	public Pair(T first, U second) {
-		this.first = first;
-		this.second = second;
-	}
+    public static <T, U> Pair<T, U> create(T first, U second) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public String toString() {
-		return new StringBuilder("first: ").append(first)
-			.append(", second: ").append(second)
-			.toString();
-	}
+    public Pair(T first, U second) {
+        this.first = first;
+        this.second = second;
+    }
 
-	public T getFirst() {
-		return first;
-	}
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setFirst(T first) {
-		this.first = first;
-	}
+    public T getFirst() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public U getSecond() {
-		return second;
-	}
+    public void setFirst(T first) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setSecond(U second) {
-		this.second = second;
-	}
+    public U getSecond() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private T first;
-	private U second;
+    public void setSecond(U second) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private T first;
+
+    private U second;
 }

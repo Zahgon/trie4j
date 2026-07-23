@@ -19,67 +19,62 @@ import java.io.Externalizable;
 import java.io.IOException;
 import java.io.ObjectInput;
 import java.io.ObjectOutput;
-
 import org.trie4j.bv.BytesSuccinctBitVector;
 import org.trie4j.bv.SuccinctBitVector;
 import org.trie4j.util.Range;
 
-public class LOUDSBvTree implements Externalizable, BvTree{
-	public LOUDSBvTree() {
-		this(0);
-	}
+public class LOUDSBvTree implements Externalizable, BvTree {
 
-	public LOUDSBvTree(int initialNodeCapacity) {
-		sbv = new BytesSuccinctBitVector(initialNodeCapacity * 2);
-	}
+    public LOUDSBvTree() {
+        this(0);
+    }
 
-	public LOUDSBvTree(SuccinctBitVector sbv) {
-		this.sbv = sbv;
-	}
+    public LOUDSBvTree(int initialNodeCapacity) {
+        sbv = new BytesSuccinctBitVector(initialNodeCapacity * 2);
+    }
 
-	public SuccinctBitVector getSbv() {
-		return sbv;
-	}
+    public LOUDSBvTree(SuccinctBitVector sbv) {
+        this.sbv = sbv;
+    }
 
-	@Override
-	public String toString() {
-		String bvs = sbv.toString();
-		return "bitvec: " + ((bvs.length() > 100) ? bvs.substring(0, 100) : bvs);
-	}
+    public SuccinctBitVector getSbv() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void appendChild() {
-		sbv.append1();
-	}
-	
-	@Override
-	public void appendSelf() {
-		sbv.append0();
-	}
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void getChildNodeIds(int selfNodeId, Range range) {
-		int s = sbv.select0(selfNodeId) + 1;
-		int e = sbv.next0(s);
-		int startNodeId = sbv.rank1(s);
-		range.set(startNodeId, startNodeId + e - s);
-	}
+    @Override
+    public void appendChild() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void trimToSize() {
-		sbv.trimToSize();
-	}
+    @Override
+    public void appendSelf() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void readExternal(ObjectInput in) throws IOException,
-			ClassNotFoundException {
-		sbv = (SuccinctBitVector)in.readObject();
-	}
+    @Override
+    public void getChildNodeIds(int selfNodeId, Range range) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void writeExternal(ObjectOutput out) throws IOException {
-		out.writeObject(sbv);
-	}
+    @Override
+    public void trimToSize() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private SuccinctBitVector sbv;
+    @Override
+    public void readExternal(ObjectInput in) throws IOException, ClassNotFoundException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public void writeExternal(ObjectOutput out) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private SuccinctBitVector sbv;
 }
